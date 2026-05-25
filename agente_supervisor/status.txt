@@ -1,0 +1,34 @@
+============================================================
+  OPERAÇÃO ASSISTIDA — SUPERVISOR
+============================================================
+  Sessão ID  : cd8b7738b7e0f7ab
+  Identidade : fmoli@LAPTOP-M608PGJE
+  Usuário    : fmoli
+  Máquina    : LAPTOP-M608PGJE
+  Gerado em  : 2026-05-25 06:33:35
+
+────────────────────────────────────────────────────────────
+  STATUS DO SERVIÇO
+────────────────────────────────────────────────────────────
+  WebSocket host (porta 8765) : ATIVO
+    Acessível em : ws://192.168.3.40:8765
+
+────────────────────────────────────────────────────────────
+  PROCESSOS ATIVOS
+────────────────────────────────────────────────────────────
+  Nenhum processo do app encontrado.
+
+────────────────────────────────────────────────────────────
+  RASTREABILIDADE
+────────────────────────────────────────────────────────────
+  Endpoint WebSocket : ws://LAPTOP-M608PGJE:8765
+  Sessao unica por   : usuario + maquina (SHA-256 truncado)
+  Chave de sessao    : SHA256('fmoli@LAPTOP-M608PGJE')[:16]
+                     = cd8b7738b7e0f7ab
+
+  Esta sessao identifica unicamente este host no sistema.
+  Use o session_id para correlacionar logs e tarefas remotas.
+
+============================================================
+  Atualizado em : 2026-05-25 06:33:35
+============================================================
