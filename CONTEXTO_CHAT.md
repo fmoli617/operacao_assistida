@@ -21,7 +21,7 @@ App Windows que roda silencioso em background. A máquina do operador vira um **
 
 ```txt
 c:\projetos\operacao_assistida\
-├── temp_operador/                       # App do operador (esta máquina)
+├── agente_operador/                       # App do operador (esta máquina)
 │   ├── main.py                          # Entry point — AppBridge Qt ↔ WebSocket
 │   ├── app/
 │   │   ├── notification_window.py       # UI completa (popup, lista, detalhe)
@@ -31,11 +31,11 @@ c:\projetos\operacao_assistida\
 │   └── install/
 │       └── create_shortcut.py           # Atalho no Desktop + HKCU Run
 │
-├── temp_consumidor/                     # SDK para o agente no servidor de operação
+├── agente_consumidor/                     # SDK para o agente no servidor de operação
 │   ├── sdk.py                           # OperadorSDK — abstrai comunicação
 │   └── example.py                       # Simulador completo do fluxo RPA
 │
-├── temp_supervisor/                     # Lista hosts ativos
+├── agente_supervisor/                     # Lista hosts ativos
 │   ├── main.py                          # Relatório: sessão, WebSocket, PIDs, IPs
 │   └── status.txt                       # Gerado automaticamente a cada 60s
 │
@@ -51,7 +51,7 @@ c:\projetos\operacao_assistida\
 ```powershell
 # Desenvolvimento (com console)
 cd c:\projetos\operacao_assistida
-python -m temp_operador.main
+python -m agente_operador.main
 
 # Produção
 # Clicar no atalho "Operação Assistida" no Desktop
@@ -61,10 +61,10 @@ python -m temp_operador.main
 
 ```powershell
 pip install -r requirements.txt
-python temp_operador/install/create_shortcut.py
+python agente_operador/install/create_shortcut.py
 ```
 
-O atalho usa `pythonw.exe -m temp_operador.main` com `WorkingDirectory` na raiz do projeto (`c:\projetos\operacao_assistida\`). Isso é necessário para os imports `from temp_operador...` e `from temp_supervisor...` funcionarem.
+O atalho usa `pythonw.exe -m agente_operador.main` com `WorkingDirectory` na raiz do projeto (`c:\projetos\operacao_assistida\`). Isso é necessário para os imports `from agente_operador...` e `from agente_supervisor...` funcionarem.
 
 ---
 
@@ -97,7 +97,7 @@ O atalho usa `pythonw.exe -m temp_operador.main` com `WorkingDirectory` na raiz 
   - `credentials_error` (opção 3): tudo limpo, formulário volta do zero
   - `execution_started` (opção 4): status "Em execução", credenciais limpas
 - [x] Tarefa removida automaticamente quando consumidor desconecta
-- [x] `temp_supervisor` gera `status.txt` a cada 60s
+- [x] `agente_supervisor` gera `status.txt` a cada 60s
 
 ---
 
@@ -127,7 +127,7 @@ O atalho usa `pythonw.exe -m temp_operador.main` com `WorkingDirectory` na raiz 
 
 ```powershell
 cd c:\projetos\operacao_assistida
-python temp_consumidor/example.py
+python agente_consumidor/example.py
 ```
 
 Menu após envio do código:
@@ -144,7 +144,7 @@ Menu após envio do código:
 ## Convenções
 
 - Ao terminar código novo: **pedir ao operador para executar o atalho no Desktop**, não rodar pelo terminal
-- O supervisor (`temp_supervisor/main.py`) é a fonte de verdade do estado do host
+- O supervisor (`agente_supervisor/main.py`) é a fonte de verdade do estado do host
 
 ---
 

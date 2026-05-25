@@ -4,8 +4,8 @@ Gera status.txt com rastreabilidade de qualquer instancia ativa.
 Sessao unica por usuario@maquina.
 
 Uso:
-    python temp_supervisor/main.py
-    python temp_supervisor/main.py --watch   # atualiza a cada 10s
+    python agente_supervisor/main.py
+    python agente_supervisor/main.py --watch   # atualiza a cada 10s
 """
 import argparse
 import hashlib
@@ -58,7 +58,7 @@ def check_processes() -> list[dict]:
 
         for line in out.splitlines()[1:]:  # pula cabecalho CSV
             lower = line.lower()
-            if "operacao_assistida" in lower and "temp_supervisor" not in lower:
+            if "operacao_assistida" in lower and "agente_supervisor" not in lower:
                 parts = line.strip('"').split('","')
                 pid = parts[0].strip('"') if len(parts) > 0 else "?"
                 cmd = parts[1].strip('"') if len(parts) > 1 else line.strip()

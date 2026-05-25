@@ -14,7 +14,7 @@ Processos RPA em servidores remotos precisam de interação humana em momentos e
 
 ```txt
 c:\projetos\operacao_assistida\
-├── temp_operador/                       # App do operador (esta máquina)
+├── agente_operador/                       # App do operador (esta máquina)
 │   ├── main.py                          # Entry point — bridge Qt ↔ WebSocket
 │   ├── app/
 │   │   ├── notification_window.py       # UI principal (popup, lista de tarefas, detalhe)
@@ -24,11 +24,11 @@ c:\projetos\operacao_assistida\
 │   └── install/
 │       └── create_shortcut.py           # Cria atalho no Desktop + startup do Windows
 │
-├── temp_consumidor/                     # SDK para o agente no servidor de operação
+├── agente_consumidor/                     # SDK para o agente no servidor de operação
 │   ├── sdk.py                           # OperadorSDK — abstrai comunicação com o operador
 │   └── example.py                       # Simulador completo do fluxo RPA
 │
-├── temp_supervisor/                     # Lista hosts ativos
+├── agente_supervisor/                     # Lista hosts ativos
 │   ├── main.py                          # Relatório: sessão, WebSocket, PIDs, IPs
 │   └── status.txt                       # Gerado automaticamente a cada 60s
 │
@@ -60,7 +60,7 @@ pillow>=10.0
 ```powershell
 cd c:\projetos\operacao_assistida
 pip install -r requirements.txt
-python temp_operador/install/create_shortcut.py
+python agente_operador/install/create_shortcut.py
 ```
 
 Isso cria o atalho **"Operação Assistida"** no Desktop e registra o app no startup do Windows (`HKCU\Run`).
@@ -76,7 +76,7 @@ Clique em "Operação Assistida". Usa `pythonw.exe`, não abre janela de termina
 
 ```powershell
 cd c:\projetos\operacao_assistida
-python -m temp_operador.main
+python -m agente_operador.main
 ```
 
 ---
@@ -119,9 +119,9 @@ python -m temp_operador.main
 
 ```powershell
 cd c:\projetos\operacao_assistida
-python temp_consumidor/example.py
+python agente_consumidor/example.py
 # ou em outra máquina:
-python temp_consumidor/example.py --machine NOME-DO-HOST
+python agente_consumidor/example.py --machine NOME-DO-HOST
 ```
 
 ---
@@ -131,8 +131,8 @@ python temp_consumidor/example.py --machine NOME-DO-HOST
 ```powershell
 cd c:\projetos\operacao_assistida
 $env:PYTHONUTF8=1
-python temp_supervisor/main.py           # snapshot
-python temp_supervisor/main.py --watch   # atualiza a cada 10s
+python agente_supervisor/main.py           # snapshot
+python agente_supervisor/main.py --watch   # atualiza a cada 10s
 ```
 
 ---
@@ -156,7 +156,7 @@ Se o atalho for clicado com o app já rodando, a segunda instância detecta a po
 - [x] Criptografia Fernet das credenciais em memória durante a sessão
 - [x] Badge de sessão registrada por tarefa
 - [x] Remoção automática de tarefa ao desconectar
-- [x] SDK do consumidor (`temp_consumidor/sdk.py`)
+- [x] SDK do consumidor (`agente_consumidor/sdk.py`)
 - [ ] Autenticação no WebSocket host
 - [ ] Painel de acompanhamento em execução (área reservada na UI)
 - [ ] Suporte a múltiplas tarefas simultâneas abertas

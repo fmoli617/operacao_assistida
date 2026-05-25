@@ -9,10 +9,10 @@ import json
 from PyQt6.QtWidgets import QApplication
 from PyQt6.QtCore import QObject, pyqtSignal
 
-from temp_operador.app.notification_window import NotificationWindow
-from temp_operador.app.tray import TrayIcon
-from temp_operador.service.host import start_host, send_response
-from temp_supervisor.main import get_identity, build_report, STATUS_FILE
+from agente_operador.app.notification_window import NotificationWindow
+from agente_operador.app.tray import TrayIcon
+from agente_operador.service.host import start_host, send_response
+from agente_supervisor.main import get_identity, build_report, STATUS_FILE
 
 STATUS_UPDATE_INTERVAL = 60  # segundos
 HOST_PORT = 8765
